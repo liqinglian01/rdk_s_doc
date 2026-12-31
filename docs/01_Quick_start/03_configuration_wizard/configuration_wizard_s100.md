@@ -22,7 +22,11 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="rdk-type">
 <TabItem value="desktop" label="Desktop">
 
-参考 Ubuntu 22.04 Wi-Fi 链接教程进行。
+使用 Ubuntu 22.04 桌面图形界面：
+
+1. 点击桌面右上角系统菜单，选择 **设置**。
+2. 在左侧选择 **Wi-Fi**，打开 Wi-Fi 开关。
+3. 选择目标 Wi-Fi 网络，输入密码后点击 **连接**。
 
 </TabItem>
 
@@ -109,6 +113,10 @@ ExecStart=-/sbin/agetty -a root --keep-baud 921600,115200,38400,9600 %I $TERM
 待更新 -->
 
 ## 设置中文环境
+
+配置中文环境为可选操作。该操作会安装中文语言包、字体和 GNOME 翻译，使系统界面能够以中文显示。仅在需要中文界面或中文输入支持时执行本节；如需保留英文界面，可跳过本节，系统语言保持英文。
+
+如需选择系统语言，可使用 `update-locale` 设置 `LANG`（以及可选的 `LANGUAGE`）后重启系统。例如，保持英文界面可执行 `sudo update-locale LANG=en_US.UTF-8` 后重启；桌面版也可在 **设置** > **区域与语言** 中修改语言。
 
 1. 安装语言包
 

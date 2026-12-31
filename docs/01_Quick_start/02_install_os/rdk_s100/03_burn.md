@@ -11,6 +11,19 @@ import DocScope from '@site/src/components/DocScope';
 
 本页介绍 RDK S100 的系统烧录。烧录前先完成 [烧录准备](./02_preparation.md)。如需备份当前系统并恢复，见 [备份和恢复镜像](./04_backup.md)。烧录过程不依赖 PC、需要批量烧录或现场恢复时，见 [U 盘升级](./05_usb_upgrade.md)。
 
+:::info 预装系统可跳过烧录
+
+RDK S100 设备出厂预装 Ubuntu 镜像（测试版固件）。如果设备能够正常启动进入 Ubuntu，且您仅需快速评估开发板或继续完成初始配置，可跳过烧录，直接前往 [RDK S100 入门配置](../../03_configuration_wizard/configuration_wizard_s100.md)。
+
+以下情况需要烧录或重新烧录系统：
+
+- 设备无法启动进入 Ubuntu，或系统已损坏。
+- 需要使用最新正式版本或指定系统镜像版本。
+- 需要更换启动介质或分区方案，例如在 v4.1.0 及以上版本从 NVMe 启动。
+- 将设备用于生产前，D-Robotics 建议烧录最新镜像。
+
+:::
+
 ## 下载模式
 
 RDK S100 通过 XBurn 烧录系统镜像前，先按设备状态选择下载模式，再进入对应模式执行烧录。

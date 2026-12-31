@@ -26,7 +26,7 @@ The device ships with a test firmware preinstalled. Flash the latest image befor
 
 ## Flashing tool
 
-Download and install the XBurn tool. See [Install XBurn](https://developer.d-robotics.cc/xburn_doc/install).
+Download and install the XBurn tool. See [Install XBurn](https://developer.d-robotics.cc/xburn_doc/en/install).
 
 ## Cable requirements
 
@@ -44,6 +44,6 @@ Use a Type-C data cable to connect a USB port on your PC to the Type-C port of t
 
 Install the drivers and dependencies for your operating system. **Complete this before flashing**; otherwise XBurn cannot detect the device:
 
-- [Windows environment](https://developer.d-robotics.cc/xburn_doc/environment/windows-setup): USB drivers (ADB, Fastboot, DFU) and the CH341 serial driver
-- [Linux environment](https://developer.d-robotics.cc/xburn_doc/environment/linux-setup): adb/fastboot/dfu-util dependencies and udev rules
-- [macOS environment](https://developer.d-robotics.cc/xburn_doc/environment/mac-setup): brew dependencies (android-platform-tools, dfu-util)
+- [Windows environment](https://developer.d-robotics.cc/xburn_doc/en/environment/windows-setup): USB drivers (ADB, Fastboot, DFU) and the CH341 serial driver
+- [Linux environment](https://developer.d-robotics.cc/xburn_doc/en/environment/linux-setup): adb/fastboot/dfu-util dependencies and udev rules
+- [macOS environment](https://developer.d-robotics.cc/xburn_doc/en/environment/mac-setup): brew dependencies (android-platform-tools, dfu-util)

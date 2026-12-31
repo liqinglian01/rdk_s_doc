@@ -22,7 +22,11 @@ Before configuring the system, you need to log in first. The RDK S100 system pro
 <Tabs groupId="rdk-type">
 <TabItem value="desktop" label="Desktop">
 
-Follow the Ubuntu 22.04 Wi-Fi connection guide.
+Use the Ubuntu 22.04 desktop graphical interface:
+
+1. Click the system menu in the top-right corner of the desktop and select **Settings**.
+2. Select **Wi-Fi** in the left sidebar and turn Wi-Fi on.
+3. Select your Wi-Fi network, enter the password, and click **Connect**.
 
 </TabItem>
 
@@ -110,6 +114,10 @@ ExecStart=-/sbin/agetty -a root --keep-baud 921600,115200,38400,9600 %I $TERM
 To be updated. -->
 
 ## Configure Chinese Locale
+
+Configuring the Chinese locale is optional. It installs Chinese language packs, fonts, and GNOME translations so that the system interface can be displayed in Chinese. Perform this section only if you need a Chinese user interface or Chinese input support. If you want to keep the default English interface, you can skip this section; the system language remains English.
+
+To select the system language, set `LANG` (and optionally `LANGUAGE`) with `update-locale` and then reboot. For example, to keep the system interface in English, run `sudo update-locale LANG=en_US.UTF-8` and reboot. On the Desktop edition, you can also change the language under **Settings** > **Region & Language**.
 
 1. Install required packages:
 

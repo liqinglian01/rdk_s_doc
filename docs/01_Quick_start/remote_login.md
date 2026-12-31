@@ -206,13 +206,79 @@ macos 系统下，使用 minicom 工具连接串口，步骤如下：
 - 确认开发板、电脑的子网掩码、网关配置是否一致
 - 确认电脑网络防火墙是否处于关闭状态
 
-开发板靠外的有线以太网口（eth1）默认采用静态 IP 模式，IP 地址为 `192.168.127.10`。对于开发板、电脑网络直连的情况，只需要将电脑配置为静态 IP，保证跟开发板处于同一网段即可。以 WIN10 系统为例，电脑静态 IP 修改方法如下：
+开发板靠外的有线以太网口（eth1）默认采用静态 IP 模式，IP 地址为 `192.168.127.10`。对于开发板、电脑网络直连的情况，只需要将电脑配置为静态 IP，保证跟开发板处于同一网段即可。
+
+### Windows
+
+以 WIN10 系统为例，电脑静态 IP 修改方法如下：
 
 - 在网络连接中找到对应的以太网设备并双击打开
 - 找到 Internet 协议版本 4 选项并双击打开
 - 在下图红框位置填入对应的网络参数，点击确定
 
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-s100-pc-static-ip.png" alt="Windows静态IP配置对话框" style={{ width: '80%', maxWidth: '980px', height: 'auto', display: 'block', margin: '0 auto' }} />
+
+### Linux
+
+1. 确认有线网卡名称（例如 `enp3s0`）：
+
+   ```bash
+   ip -br link
+   ```
+
+   如果系统使用 NetworkManager，也可通过以下命令查看有线网卡对应的连接名称：
+
+   ```bash
+   nmcli device status
+   ```
+
+2. 配置与开发板同网段的静态 IPv4 地址、子网掩码和网关（例如 IP `192.168.127.100/24`，网关 `192.168.127.1`）：
+   - 使用 NetworkManager 的系统，按上述连接名称执行：
+
+     ```bash
+     sudo nmcli connection modify "<connection-name>" ipv4.method manual ipv4.addresses 192.168.127.100/24 ipv4.gateway 192.168.127.1
+     sudo nmcli connection up "<connection-name>"
+     ```
+
+   - 也可临时配置静态地址（重启后失效，且不配置默认网关）：
+
+     ```bash
+     sudo ip link set <interface> up
+     sudo ip addr replace 192.168.127.100/24 dev <interface>
+     ```
+
+3. 验证连通性并通过 SSH 登录（`sunrise` 用户默认密码为 `sunrise`）：
+
+   ```bash
+   ping -c 4 192.168.127.10
+   ssh sunrise@192.168.127.10
+   ```
+
+### macOS
+
+1. 确认有线网络服务和网卡：
+   - 在 **系统设置** > **网络**（旧版 macOS 为 **系统偏好设置** > **网络**）中选择有线以太网服务。
+   - 或在 **终端** 中运行以下命令查看硬件端口和网络服务：
+
+     ```bash
+     networksetup -listallhardwareports
+     networksetup -listallnetworkservices
+     ```
+
+2. 配置与开发板同网段的静态 IPv4 地址、子网掩码和路由器：
+   - 在网络服务中点击 **详细信息...**（旧版为 **高级...**），选择 **TCP/IP**，将 **配置 IPv4** 设为 **手动**，填写 IP 地址 `192.168.127.100`、子网掩码 `255.255.255.0`、路由器 `192.168.127.1`，点击 **好** 和 **应用**。
+   - 或在 **终端** 中运行以下命令，将 `<service-name>` 替换为上述有线网络服务名称：
+
+     ```bash
+     sudo networksetup -setmanual "<service-name>" 192.168.127.100 255.255.255.0 192.168.127.1
+     ```
+
+3. 在 **终端** 中验证连通性并通过 SSH 登录（`sunrise` 用户默认密码为 `sunrise`）：
+
+   ```bash
+   ping -c 4 192.168.127.10
+   ssh sunrise@192.168.127.10
+   ```
 
 如需将开发板有线网络配置为动态获取 DHCP 模式，可参考 [有线网络](../02_System_configuration/01_network_bluetooth.md) 章节进行配置。
 

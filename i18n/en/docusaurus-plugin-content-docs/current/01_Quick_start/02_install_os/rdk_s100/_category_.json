@@ -4,6 +4,7 @@
   "position": 2,
   "link": {
     "type": "generated-index",
-    "slug": "/02_install_os/rdk_s100"
+    "slug": "/02_install_os/rdk_s100",
+    "description": "System flashing for RDK S100. Devices ship with an Ubuntu image (test firmware) preinstalled: if the device boots Ubuntu normally and you only need to evaluate the board or continue with initial setup, you can skip flashing and go to Initial Setup. Flash or re-flash the system if the device cannot boot, the system is damaged, you need the latest official release or a specific image version, or you need to change the boot medium or partition layout (for example, booting from NVMe on v4.1.0 and later)."
   }
 }

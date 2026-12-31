@@ -192,7 +192,7 @@ Under the macOS system, use the minicom tool to connect to the serial port. The 
 
 :::tip
 
-If you experience garbled text when using minicom, please refer to [macOS driver residue causing garbled text](https://developer.d-robotics.cc/xburn_doc/troubleshooting/serial-driver)
+If you experience garbled text when using minicom, please refer to [macOS driver residue causing garbled text](https://developer.d-robotics.cc/xburn_doc/en/troubleshooting/serial-driver)
 :::
 
 ## Network Status Confirmation{#network_config}
@@ -205,13 +205,79 @@ Before using remote login, you need to ensure that the computer and development 
 - Confirm that the subnet mask and gateway configuration of the development board and computer are consistent.
 - Confirm whether the computer's network firewall is turned off.
 
-The outer wired Ethernet port (eth1) of the development board uses static IP mode by default, with IP address `192.168.127.10`. For direct network connection between the development board and computer, simply configure the computer with a static IP, ensuring it is on the same network segment as the development board. Taking the WIN10 system as an example, the method to modify the computer's static IP is as follows:
+The outer wired Ethernet port (eth1) of the development board uses static IP mode by default, with IP address `192.168.127.10`. For direct network connection between the development board and computer, simply configure the computer with a static IP, ensuring it is on the same network segment as the development board.
+
+### Windows
+
+Taking the WIN10 system as an example, the method to modify the computer's static IP is as follows:
 
 - Find the corresponding Ethernet device in Network Connections and double-click to open it.
 - Find the Internet Protocol Version 4 option and double-click to open it.
 - Fill in the corresponding network parameters in the red box area in the figure below and click OK.
 
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-s100-pc-static-ip.png" alt="Windows static IP configuration dialog" style={{ width: '80%', maxWidth: '980px', height: 'auto', display: 'block', margin: '0 auto' }} />
+
+### Linux
+
+1. Identify the wired network interface name (for example, `enp3s0`):
+
+   ```bash
+   ip -br link
+   ```
+
+   If your system uses NetworkManager, you can also check the connection name corresponding to the wired interface:
+
+   ```bash
+   nmcli device status
+   ```
+
+2. Configure a static IPv4 address, subnet mask, and gateway on the same network segment as the development board (for example, IP `192.168.127.100/24`, gateway `192.168.127.1`):
+   - On distributions using NetworkManager, use the wired connection name shown above:
+
+     ```bash
+     sudo nmcli connection modify "<connection-name>" ipv4.method manual ipv4.addresses 192.168.127.100/24 ipv4.gateway 192.168.127.1
+     sudo nmcli connection up "<connection-name>"
+     ```
+
+   - Alternatively, set the address temporarily (it is lost after a restart and does not configure a default gateway):
+
+     ```bash
+     sudo ip link set <interface> up
+     sudo ip addr replace 192.168.127.100/24 dev <interface>
+     ```
+
+3. Verify connectivity and log in with SSH (the default password for `sunrise` is `sunrise`):
+
+   ```bash
+   ping -c 4 192.168.127.10
+   ssh sunrise@192.168.127.10
+   ```
+
+### macOS
+
+1. Identify the wired network service and interface:
+   - In **System Settings** > **Network** (or **System Preferences** > **Network** on older macOS versions), select the wired Ethernet service.
+   - Or run the following commands in **Terminal** to list the hardware ports and network services:
+
+     ```bash
+     networksetup -listallhardwareports
+     networksetup -listallnetworkservices
+     ```
+
+2. Configure a static IPv4 address, subnet mask, and router on the same network segment as the development board:
+   - In the network service, click **Details...** (or **Advanced...**), select **TCP/IP**, set **Configure IPv4** to **Manually**, and enter IP address `192.168.127.100`, subnet mask `255.255.255.0`, and router `192.168.127.1`. Click **OK** and **Apply**.
+   - Or run the following command in **Terminal**, replacing `<service-name>` with the wired network service name found above:
+
+     ```bash
+     sudo networksetup -setmanual "<service-name>" 192.168.127.100 255.255.255.0 192.168.127.1
+     ```
+
+3. In **Terminal**, verify connectivity and log in with SSH (the default password for `sunrise` is `sunrise`):
+
+   ```bash
+   ping -c 4 192.168.127.10
+   ssh sunrise@192.168.127.10
+   ```
 
 If you need to configure the development board's wired network to DHCP mode for dynamic acquisition, refer to the [Wired Network](../02_System_configuration/01_network_bluetooth.md) section.
 

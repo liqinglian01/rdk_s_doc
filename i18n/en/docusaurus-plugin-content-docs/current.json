@@ -367,6 +367,10 @@
     "message": "1.2.1 System Flashing",
     "description": "The label for category 1.2.1 系统烧录 in sidebar tutorialSidebar"
   },
+  "sidebar.tutorialSidebar.category.1.2.1 系统烧录.link.generated-index.description": {
+    "message": "System flashing for RDK S100. Devices ship with an Ubuntu image (test firmware) preinstalled: if the device boots Ubuntu normally and you only need to evaluate the board or continue with initial setup, you can skip flashing and go to Initial Setup. Flash or re-flash the system if the device cannot boot, the system is damaged, you need the latest official release or a specific image version, or you need to change the boot medium or partition layout (for example, booting from NVMe on v4.1.0 and later).",
+    "description": "The generated-index page description for category 1.2.1 系统烧录 in sidebar tutorialSidebar"
+  },
   "sidebar.tutorialSidebar.category.3.3.1 扩展引脚排应用": {
     "message": "3.3.1 Expansion Pin Application",
     "description": "The label for category 3.3.1 扩展引脚排应用 in sidebar tutorialSidebar"

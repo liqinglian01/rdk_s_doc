@@ -11,6 +11,19 @@ import DocScope from '@site/src/components/DocScope';
 
 This page describes system flashing for the RDK S100. Complete [flashing preparation](./02_preparation.md) before you flash. To back up the current system and restore it, see [Back up and restore the image](./04_backup.md). To flash without a PC, for example in batch or on site, see [USB drive upgrade](./05_usb_upgrade.md).
 
+:::info Skipping flashing on a preinstalled system
+
+RDK S100 devices ship with an Ubuntu image (test firmware) preinstalled. If your device starts Ubuntu normally and you only need to quickly evaluate the board or continue with initial setup, you can skip flashing and go to [RDK S100 Initial Setup](../../03_configuration_wizard/configuration_wizard_s100.md).
+
+Flash or re-flash the system in the following cases:
+
+- The device cannot boot into Ubuntu, or the system is damaged.
+- You need the latest official release or a specific system image version.
+- You need to change the boot medium or partition layout, such as booting from NVMe on v4.1.0 and later.
+- D-Robotics recommends flashing the latest image before putting the device into production.
+
+:::
+
 ## Download modes
 
 Before you flash the system image to the RDK S100 with XBurn, select a download mode based on the device state, then enter that mode and start flashing.
